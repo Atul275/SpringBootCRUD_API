@@ -9,4 +9,5 @@ public interface LoignRepo extends JpaRepository<Login, Integer> {
 	Login findByUsernameOrEmail(String username, String email);
 
 	Login findByUsername(String username);
+//	Login findById(int id);
 }

@@ -7,7 +7,7 @@ import javax.persistence.Id;
 import javax.persistence.Table;
 
 @Entity
-@Table(name="login")
+@Table(name = "login")
 public class Login {
 	@Id
 	@GeneratedValue
@@ -19,7 +19,7 @@ public class Login {
 	private String email;
 	private String ans;
 	private String sques;
-	
+
 	public Login() {
 		super();
 	}
@@ -84,6 +84,7 @@ public class Login {
 
 	@Override
 	public String toString() {
-		return "Login [id=" + id + ", username=" + username + ", password=" + password + ", email=" + email + ", ans=" + ans + ", sques=" + sques + "]";
+		return "Login [id=" + id + ", username=" + username + ", password=" + password + ", email=" + email + ", ans="
+				+ ans + ", sques=" + sques + "]";
 	}
 }

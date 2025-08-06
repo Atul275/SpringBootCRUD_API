@@ -1,10 +1,16 @@
-package com.webapi.model;
+package com.webapi.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.webapi.model.Login;
+import com.webapi.model.ResetPasswordRequest;
+import com.webapi.model.PasswordUpdateDTO;
+import com.webapi.model.SecurityQuestionDTO;
 import com.webapi.service.LoginService;
 import org.springframework.http.ResponseEntity;
 
@@ -46,7 +52,7 @@ public class LoginController {
 	        }
 	    }
 
-	@PostMapping("/forgot")
+	@PutMapping("/forgot")
 	public ResponseEntity<?> forgotPassword(@RequestBody String email) {
 		String token = loginService.createPasswordResetToken(email);
 		if (token != null) {
@@ -58,7 +64,7 @@ public class LoginController {
 		}
 	}
 	
-	 @PostMapping("/update-password")
+	 @PutMapping("/update-password")
 	    public ResponseEntity<?> updatePassword(@RequestBody PasswordUpdateDTO passwordUpdateDTO) {
 	        boolean isUpdated = loginService.updatePassword(passwordUpdateDTO);
 	        if (isUpdated) {

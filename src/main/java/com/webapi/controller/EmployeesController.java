@@ -23,7 +23,7 @@ import com.webapi.service.ExcelService;
 import org.springframework.data.domain.Sort;
 
 //http://localhost:6060/api/employees/fetch
-
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/api/")
 public class EmployeesController {
@@ -31,7 +31,7 @@ public class EmployeesController {
 	private EmployeesRepo empRepo;
 
 	@Autowired
-	private ExcelService service;
+	private ExcelService exlService;
 
 	DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy/MM/dd_HH:mm:ss");
 	LocalDateTime now = LocalDateTime.now();
@@ -39,7 +39,7 @@ public class EmployeesController {
 	@GetMapping("employees/download")
 	public ResponseEntity<Resource> downloadAllData() throws IOException {
 		String filename = now + "_Employees.xlsx";
-		ByteArrayInputStream byteStream = service.loadAllData();
+		ByteArrayInputStream byteStream = exlService.loadAllData();
 		InputStreamResource file = new InputStreamResource(byteStream);
 
 		ResponseEntity<Resource> body = ResponseEntity.ok()

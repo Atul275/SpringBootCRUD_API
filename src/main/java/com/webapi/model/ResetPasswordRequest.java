@@ -1,6 +1,6 @@
 package com.webapi.model;
 
-class ResetPasswordRequest {
+public class ResetPasswordRequest {
     private String token;
     private String newPassword;
     
